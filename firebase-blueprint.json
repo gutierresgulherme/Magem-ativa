@@ -1,0 +1,35 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "A saved pricing calculation for a product",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique identifier for the product record" },
+        "name": { "type": "string", "description": "Name of the product" },
+        "marketplace": { "type": "string", "description": "Marketplace name (e.g., Shopee, TikTok, M. Livre)" },
+        "type": { "type": "string", "description": "Type of product (metal or 3d)", "enum": ["metal", "3d"] },
+        "baseCost": { "type": "number", "description": "Base cost of the product" },
+        "filamentCost": { "type": "number", "description": "Extra filament cost for 3D products" },
+        "packagingCost": { "type": "number", "description": "Packaging cost" },
+        "filamentWeight": { "type": "number", "description": "Weight of filament used" },
+        "filamentRollPrice": { "type": "number", "description": "Price of the filament roll" },
+        "fixedFeePerProduct": { "type": "number", "description": "Fixed fee per product from marketplace" },
+        "shopeeCommission": { "type": "number", "description": "Commission percentage of the marketplace" },
+        "taxRate": { "type": "number", "description": "Operational tax rate" },
+        "referenceMargin": { "type": "number", "description": "Selected reference profit margin" },
+        "date": { "type": "string", "description": "Date when the product was saved" },
+        "ownerId": { "type": "string", "description": "UID of the user who owns this record" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp of creation" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp of last update" }
+      },
+      "required": ["id", "name", "type", "ownerId", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": "Product",
+      "description": "Collection of saved products for all users"
+    }
+  }
+}

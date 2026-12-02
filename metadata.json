@@ -1,0 +1,6 @@
+{
+  "name": "Margem Ativa",
+  "description": "Calculadora de precificação inteligente para e-commerce com suporte a múltiplos marketplaces.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
